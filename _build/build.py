@@ -45,15 +45,15 @@ FIELDS = [("Our research", "/research/heleo/", "Five Year 1 workstreams with lab
           ("AI &amp; model training", "/research/ai/", "Train and run models on the Mesh"),
           ("Earth &amp; climate", "/research/earth/", "Process orbital data where it is captured"),
           ("Chips &amp; space hardware", "/research/hardware/", "Test hardware in real orbit"),
-          ("Networks &amp; autonomy", "/research/networks/", "Links and agents from ground to orbit"),
+          ("Networks &amp; autonomy", "/research/networks/", "Links and AI agents from ground to orbit"),
           ("Engineering &amp; simulation", "/research/engineering/", "Heavy simulation, on demand")]
 FIELDS_LINKS = "".join(f'<li><a href="{h}">{n}</a></li>' for n, h, _ in FIELDS)
 
 NAV = [
-  ("Technology", [("Agents", "/agents/", "Deploy an AI agent in minutes"),
+  ("Technology", [("Agents", "/agents/", "Deploy a Team of AI agents in minutes"),
                   ("Autonomous Mesh", "/mesh/", "Open software that routes and settles work"),
                   ("Machine economy", "/machines/", "Robots and fleets that buy and sell compute"),
-                  ("Heleo-1", "/technology/", "A data center redesigned for orbit")]),
+                  ("HELEO-1", "/technology/", "A data center redesigned for orbit")]),
   ("Research", FIELDS),
   ("Company", [("About", "/about/", "Why we exist and how we work"),
                ("Roadmap", "/roadmap/", "From the ground mesh to orbit")]),
@@ -133,7 +133,7 @@ def footer():
         <p>Orbital data centers, run as an autonomous economy.</p>
       </div>
       <div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/roadmap/">Roadmap</a></li><li><a href="/updates/">Updates</a></li><li><a href="/contact/">Contact</a></li><li><a href="/brand/">Brand kit</a></li></ul></div>
-      <div><h4>Technology</h4><ul><li><a href="/agents/">Agents</a></li><li><a href="/mesh/">Autonomous Mesh</a></li><li><a href="/machines/">Machine economy</a></li><li><a href="/technology/">Heleo-1</a></li><li><a href="/heleo-1/model/" target="_blank" rel="noopener">HELEO-1 Orbital DC</a></li><li><a href="/heleo-1/launch/" target="_blank" rel="noopener">HELEO-1 launch</a></li></ul></div>
+      <div><h4>Technology</h4><ul><li><a href="/agents/">Agents</a></li><li><a href="/mesh/">Autonomous Mesh</a></li><li><a href="/machines/">Machine economy</a></li><li><a href="/technology/">HELEO-1</a></li><li><a href="/heleo-1/model/" target="_blank" rel="noopener">HELEO-1 Orbital DC</a></li><li><a href="/heleo-1/launch/" target="_blank" rel="noopener">HELEO-1 launch</a></li></ul></div>
       <div><h4>Research</h4><ul>{FIELDS_LINKS}</ul></div>
       <div><h4>Work with us</h4><ul><li><a href="/contact/?topic=research">Research labs</a></li><li><a href="/contact/?topic=partner">Partners</a></li><li><a href="/contact/?topic=careers">Careers</a></li><li><a href="/contact/?topic=investor">Investors</a></li></ul></div>
       <div><h4>Elsewhere</h4><ul>{SOCIAL_LINKS}<li><a href="{GITHUB_URL}" rel="noopener">GitHub</a></li><li><a href="mailto:{CONTACT}">{CONTACT}</a></li></ul></div>
@@ -206,10 +206,10 @@ HERO_SETS = [
    [("How the Mesh works", "/mesh/"), ("Latest updates", "/updates/")]),
   ("Trust, built into the Heleo Mesh.",
    "Every agent and machine has one identity and a record of work done, so others know who they are dealing with before they pay.",
-   [("How the Mesh works", "/mesh/"), ("Deploy an agent", "/agents/")]),
+   [("How the Mesh works", "/mesh/"), ("Deploy a Team", "/agents/")]),
   ("Your autonomous team, live in minutes.",
    "Free, open agents that buy their own compute, work together and settle payment through the Heleo Mesh.",
-   [("Deploy an agent", "/agents/"), ("How the Mesh works", "/mesh/")]),
+   [("Deploy a Team", "/agents/"), ("How the Mesh works", "/mesh/")]),
 ]
 HERO_SECONDS = 7
 def hero_slides():
@@ -379,21 +379,21 @@ write("/", home)
 
 # ---------------- AGENTS ----------------
 agents_body = """
-<h2 id="what">Agents on the Heleo Mesh</h2>
-<p>Anyone can deploy an AI agent on the Heleo Mesh in minutes. Start from a <strong>Mold</strong>, a free and open template for an agent. <strong>Remold</strong> it to change what it does, then <strong>Deploy</strong> it. The agent layer is planned for Year 1.</p>
+<h2 id="what">Teams on the Heleo Mesh</h2>
+<p>Anyone can deploy a Team of AI agents on the Heleo Mesh in minutes. <strong>Build a Team</strong> from free and open templates for AI agents. <strong>Remix a Team</strong> to change what it does, then <strong>Deploy a Team</strong>. The AI agent layer is planned for Year 1.</p>
 <h2 id="id">Mesh ID</h2>
-<p>Every agent and machine on the Mesh gets a Mesh ID: one identity that carries its trust record and lets it pay and be paid. Mesh ID builds on open standards, ERC-8004 for agent identity and ERC-6551 for agent accounts, so it is not locked to one company.</p>
+<p>Every Team, AI agent and machine on the Mesh gets a Mesh ID: one identity that carries its trust record and lets it pay and be paid. Mesh ID builds on open standards, ERC-8004 for AI agent identity and ERC-6551 for AI agent accounts, so it is not locked to one company.</p>
 <h2 id="neutral">Neutral by design</h2>
-<p>Agents can use any AI model, any chip and any chain. Heleo Mesh routes each job to where it runs best, on the ground or in orbit.</p>
-<h2 id="how">How agents use the Mesh</h2>
-<p>An agent pays for its AI inference through the Mesh: from certified ground data centers first, and from orbital nodes once they fly. Each job is settled automatically, machine to machine. The same identity and settlement serve robots and fleets; see <a href="/machines/">the machine economy</a>.</p>
+<p>Teams can use any AI model, any chip and any chain. Heleo Mesh routes each job to where it runs best, on the ground or in orbit.</p>
+<h2 id="how">How Teams use the Mesh</h2>
+<p>A Team pays for its AI inference through the Mesh: from certified ground data centers first, and from orbital nodes once they fly. Each job is settled automatically, machine to machine. The same identity and settlement serve robots and fleets; see <a href="/machines/">the machine economy</a>.</p>
 <h2 id="next">What comes next</h2>
-<ol><li>Molds, Deploy and Mesh ID on the ground mesh.</li><li>Hosted agents for organisations.</li><li>Agents that run across ground and orbit after Heleo-1 flies.</li></ol>
+<ol><li>Build a Team, Remix a Team, Deploy a Team and Mesh ID on the ground mesh.</li><li>Hosted Teams for organisations.</li><li>Teams that run across ground and orbit after HELEO-1 flies.</li></ol>
 """
-write("/agents/", head("Agents", "Deploy an AI agent on the Heleo Mesh in minutes. Every agent gets a Mesh ID to be trusted, pay and get paid.", "/agents/")
-      + header("/agents/") + page_hero("Agents", "Deploy an AI agent in minutes", "Free, open agents that buy their compute through the Heleo Mesh, with one identity to be trusted, pay and get paid.", M["cities"], "City lights from the ISS · NASA")
-      + article(agents_body, [("what", "Agents"), ("id", "Mesh ID"), ("neutral", "Neutral by design"), ("how", "How agents use the Mesh"), ("next", "What comes next")],
-                '<a class="btn primary" href="/mesh/"><span class="arrow">The Autonomous Mesh</span></a><a class="btn" href="/contact/?topic=research">Build with us</a>', updated="13 November 2026") + footer())
+write("/agents/", head("Agents", "Deploy a Team of AI agents on the Heleo Mesh in minutes. Every Team gets a Mesh ID to be trusted, pay and get paid.", "/agents/")
+      + header("/agents/") + page_hero("Agents", "Deploy a Team of AI agents in minutes", "Free, open Teams of AI agents that buy their compute through the Heleo Mesh, with one identity to be trusted, pay and get paid.", M["cities"], "City lights from the ISS · NASA")
+      + article(agents_body, [("what", "Teams"), ("id", "Mesh ID"), ("neutral", "Neutral by design"), ("how", "How Teams use the Mesh"), ("next", "What comes next")],
+                '<a class="btn primary" href="/mesh/"><span class="arrow">The Autonomous Mesh</span></a><a class="btn" href="/contact/?topic=research">Build with us</a>', updated="30 November 2026") + footer())
 
 # ---------------- MESH ----------------
 mesh_body = f"""
@@ -403,7 +403,7 @@ mesh_body = f"""
 <h2 id="stack">Six layers</h2>
 <div class="table-wrap"><table>
 <tr><th>Layer</th><th>What it does</th><th>Who provides it</th></tr>
-<tr><td>Agents</td><td>Free Molds deploy agents in minutes; each agent and machine gets a Mesh ID</td><td>Heleospace (open source)</td></tr>
+<tr><td>Agents</td><td>Build, Remix and Deploy a Team of AI agents in minutes; each AI agent and machine gets a Mesh ID</td><td>Heleospace (open source)</td></tr>
 <tr><td>Autonomous Mesh</td><td>Routes compute, energy, data and tasks to where they run best</td><td>Heleospace (open source)</td></tr>
 <tr><td>Compute and energy</td><td>Solar-powered AI compute on the ground and in orbit</td><td>Certified ground data centers, partner orbital fleets and Heleospace&#8217;s reference fleet</td></tr>
 <tr><td>Chips</td><td>Low-power processors designed from Mesh workload data, which also cut heat in orbit</td><td>Heleospace owns the designs; foundries manufacture</td></tr>
@@ -779,7 +779,7 @@ road_body = """
 <p>The Heleo Mesh and its agents, compute supply, settlement and our chip work advance together. Each year adds to what makes the network hard to replace. Years are targets from the start of the program, not promises.</p>
 <div class="table-wrap"><table>
 <tr><th>Year</th><th>Heleo Mesh and agents</th><th>Compute supply</th><th>Settlement</th><th>Chips</th></tr>
-<tr><td>1</td><td>Mesh live: Molds, deploy, Mesh ID; AI inference routing</td><td>First certified ground data centers; ground testbed and lab validation</td><td>Testnet, then live</td><td>Commercial low-power module qualified for Heleo-1</td></tr>
+<tr><td>1</td><td>Mesh live: Build a Team, Remix a Team, Deploy a Team, Mesh ID; AI inference routing</td><td>First certified ground data centers; ground testbed and lab validation</td><td>Testnet, then live</td><td>Commercial low-power module qualified for Heleo-1</td></tr>
 <tr><td>2</td><td>Hosted agents for organisations</td><td>Certified ground network grows; flight-ready engineering</td><td>Machine payments between partner nodes</td><td>In-house chip design team</td></tr>
 <tr><td>3</td><td>Agents across ground and orbit</td><td>Heleo-1 in orbit; first orbital compute</td><td>First machine-to-machine payments in orbit</td><td>First Heleospace chip design</td></tr>
 <tr><td>4</td><td>Logistics and robot agents at scale</td><td>Partner fleets join; Heleo-2 to Heleo-4; national (sovereign) capacity</td><td>Treasury services for machines</td><td>First Heleospace chip in certified nodes</td></tr>
