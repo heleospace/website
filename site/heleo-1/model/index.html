@@ -76,12 +76,12 @@ button.ic{width:34px;padding:0;margin-left:auto;font-size:18px;line-height:1}
   <p class="sub">Commercial spacecraft bus, 2,400 W, 1.75 kW compute pod. Drag to rotate, scroll to zoom, click any part.</p>
 </header>
 <div id="stage">
-  <canvas id="c" aria-label="Interactive 3D model of Heleo-1"></canvas>
+  <canvas id="c" aria-label="Interactive 3D model of HELEO-1"></canvas>
   <div id="labels"></div>
   <div id="err">The 3D view could not start in this browser. It needs WebGL.</div>
 </div>
 <aside id="card" aria-live="polite">
-  <div class="hrow"><h2 id="ct">Heleo-1 at a glance</h2><button class="ic" id="hMin" aria-label="Minimize panel" title="Minimize">–</button></div>
+  <div class="hrow"><h2 id="ct">HELEO-1 at a glance</h2><button class="ic" id="hMin" aria-label="Minimize panel" title="Minimize">–</button></div>
   <p id="cs">Click a part of the model to see what it does and who supplies it.</p>
   <p class="src" id="cr">Concept model. Proportions are approximate until the bus dimensions are final.</p>
   <dl id="cd">
@@ -143,14 +143,14 @@ const INFO={
  pod:['Compute pod','10 Arm + GPU modules, 1.75 kW at launch. Arm host controllers, about 32 TB storage, and a secure element that holds the Mesh ID and settlement keys.','Heleospace design'],
  bus:['Spacecraft bus','The core box: power up to 2,400 W, payload deck up to 500 kg, pointing, propulsion, flight computer, S- and X-band radios.','Bus supplier'],
  rad:['Deployable radiators','Two double-sided panels of about 2.0 m² each, 8 m² of radiating face, opened to a wide V of about 35° so the faces see open space. Heat pipes carry chip heat out; the panels stay edge-on to the Sun.','Thermal vendor, Heleospace design'],
- wing:['Solar wings','About 7.5 m² of triple-junction cells, about 2.8 kW at launch. A solar array drive at each root rotates the wing on its long axis to track the Sun; turn Heleo-1 in Fly mode and watch them follow.','Bus supplier'],
- laser:['Laser relay terminal','Mini laser, 25 Gbps up to 4,000 km. Joins Heleo-1 to a commercial laser relay network for near-constant contact.','Laser relay provider'],
+ wing:['Solar wings','About 7.5 m² of triple-junction cells, about 2.8 kW at launch. A solar array drive at each root rotates the wing on its long axis to track the Sun; turn HELEO-1 in Fly mode and watch them follow.','Bus supplier'],
+ laser:['Laser relay terminal','Mini laser, 25 Gbps up to 4,000 km. Joins HELEO-1 to a commercial laser relay network for near-constant contact.','Laser relay provider'],
  ant:['S- and X-band antennas','S-band commands at 500 kbps up, X-band data at 100 Mbps down, through a commercial ground-station network.','Bus supplier, ground-station provider'],
  gpu:['GPU module','One of 10 Arm + GPU modules, about 125 W each. Each has its own cold plate and latch-up supervisor; if radiation upsets one, the Mesh moves its work to the others.','Commercial edge-AI modules'],
  host:['Mesh controller','Two redundant Arm-based host boards. They run the Heleo Mesh node, schedule jobs and sign settlement messages with the secure element.','Heleospace co-design'],
  sto:['Storage and power tray','Rad-tolerant NVMe storage, about 32 TB, plus the payload power unit that feeds each module from the bus.','Space electronics vendors'],
  thr:['Main thruster','Hypergolic MMH/MON-3, for orbit changes: raising the orbit against drag, dodging debris, and the final deorbit burn. Hold Main burn in Fly mode to fire it.','Bus supplier'],
- rcs:['Attitude thrusters','Eight small cold-gas thrusters on the bus corners. With the reaction wheels they turn Heleo-1 (pitch, yaw, roll). Use Fly mode to try them.','Bus supplier'],
+ rcs:['Attitude thrusters','Eight small cold-gas thrusters on the bus corners. With the reaction wheels they turn HELEO-1 (pitch, yaw, roll). Use Fly mode to try them.','Bus supplier'],
  fuel:['Fuel tank (MMH)','Hypergolic fuel. It ignites on contact with the oxidizer, so no igniter is needed. In zero gravity it floats; the tank uses a membrane to push it out. The year slider shows what is left.','Bus supplier'],
  ox:['Oxidizer tank (MON-3)','Mixed oxides of nitrogen, burned with the MMH fuel. Together about 80–130 kg of propellant, with a locked reserve kept for deorbit.','Bus supplier'],
  he:['Pressurant tank','High-pressure helium that pushes propellant from the tanks to the thrusters.','Bus supplier'],
@@ -166,7 +166,7 @@ const bus=tag(new THREE.Mesh(new THREE.BoxGeometry(1.2,1,1),[busSilver,busSilver
 const podTex=tex(512,240,(g,w,h)=>{g.fillStyle='#111214';g.fillRect(0,0,w,h);});
 const podFront=std(0xffffff,.3,.55,{map:podTex});
 const MARK='<svg xmlns="http://www.w3.org/2000/svg" viewBox="41 253 208 208"><g transform="matrix(1.037528,0,0,1.037528,-105.184119,-422.706195)"> <path d="M341.402,669L341.402,834C341.402,843.611 333.611,851.402 324,851.402L159,851.402C149.389,851.402 141.598,843.611 141.598,834L141.598,669C141.598,659.389 149.389,651.598 159,651.598L324,651.598C333.611,651.598 341.402,659.389 341.402,669ZM306.598,707.535L306.598,686.402L176.402,686.402L176.402,756.082L306.598,707.535ZM176.402,793.228L176.402,816.598L306.598,816.598L306.598,744.68L176.402,793.228Z" style="fill:white;"/> </g></svg>';
-{const im=new Image();const draw=()=>{const cv=podTex.image,g=cv.getContext('2d');g.fillStyle='#111214';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,40,56,128,128);g.fillStyle='#f1efe8';g.font='600 74px Hanken Grotesk, sans-serif';g.textBaseline='middle';g.fillText('Heleo-1',192,124);podTex.needsUpdate=true;};im.onload=()=>{draw();document.fonts&&document.fonts.ready.then(draw);};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MARK);}
+{const im=new Image();const draw=()=>{const cv=podTex.image,g=cv.getContext('2d');g.fillStyle='#111214';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,40,56,128,128);g.fillStyle='#f1efe8';g.font='600 74px Hanken Grotesk, sans-serif';g.textBaseline='middle';g.fillText('HELEO-1',192,124);podTex.needsUpdate=true;};im.onload=()=>{draw();document.fonts&&document.fonts.ready.then(draw);};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MARK);}
 const podDark=dark.clone();podDark.transparent=true;podFront.transparent=true;
 const pod=tag(new THREE.Mesh(new THREE.BoxGeometry(1,.5,.8),[podDark,podDark,podDark,podDark,podFront,podDark]),'pod');pod.position.y=.75;craft.add(pod);
 const base=tag(new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,.14,24),silver),'laser');base.position.y=1.07;craft.add(base);
@@ -325,7 +325,7 @@ toggle('bOrbit',on=>{orbitMode=on;document.getElementById('bSpeed').hidden=!on;i
   if(on&&!oSat){oScene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xdfe6f0,size:1.1,sizeAttenuation:false})));oSat=craft.clone();oSat.quaternion.identity();oSat.scale.setScalar(.16);oScene.add(oSat);}
   if(!on)resetCard();});
 document.getElementById('bSpeed').addEventListener('click',e=>{spIdx=(spIdx+1)%3;SPEED=717*[1,4,16][spIdx];e.currentTarget.textContent='Speed ×'+[1,4,16][spIdx];});
-toggle('bFly',on=>{flying=on;flyEl.hidden=!on;if(on)setCard('Fly mode','Turn Heleo-1 with the attitude thrusters, or hold Main burn. The solar wings rotate on their drives to keep facing the Sun. Each burn uses a little fuel; the 30 kg deorbit reserve is never touched.','Thruster and fuel figures are planning values',false);else{resetCard();}});
+toggle('bFly',on=>{flying=on;flyEl.hidden=!on;if(on)setCard('Fly mode','Turn HELEO-1 with the attitude thrusters, or hold Main burn. The solar wings rotate on their drives to keep facing the Sun. Each burn uses a little fuel; the 30 kg deorbit reserve is never touched.','Thruster and fuel figures are planning values',false);else{resetCard();}});
 flyEl.querySelectorAll('button[data-a]').forEach(b=>{const a=b.dataset.a,sg=+b.dataset.s;const on=e=>{e.preventDefault();input[a]=sg;},off=()=>{input[a]=0;};b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off));});
 const burnB=document.getElementById('burn');burnB.addEventListener('pointerdown',e=>{e.preventDefault();input.burn=true;});['pointerup','pointerleave','pointercancel'].forEach(t=>burnB.addEventListener(t,()=>{input.burn=false;}));
 let homing=false;document.getElementById('home').addEventListener('click',()=>{homing=true;angVel.set(0,0,0);});
@@ -338,7 +338,7 @@ document.getElementById('bReset').addEventListener('click',()=>{camera.position.
 
 const ct=document.getElementById('ct'),cs=document.getElementById('cs'),cr=document.getElementById('cr'),cd=document.getElementById('cd');
 function setCard(t,x,r,dl){ct.textContent=t;cs.textContent=x;cr.textContent=r;cd.style.display=dl?'':'none';}
-function resetCard(){setCard('Heleo-1 at a glance','Click a part of the model to see what it does and who supplies it. Try Inside pod and Thermal.','Concept model. Proportions are approximate until the bus dimensions are final.',true);}
+function resetCard(){setCard('HELEO-1 at a glance','Click a part of the model to see what it does and who supplies it. Try Inside pod and Thermal.','Concept model. Proportions are approximate until the bus dimensions are final.',true);}
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let downAt=null;
 canvas.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY];});
 canvas.addEventListener('pointerup',e=>{if(orbitMode)return;if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>5)return;
@@ -366,7 +366,7 @@ function frame(){
     v.copy(myW).project(oCam);const facing=myW.clone().normalize().dot(oCam.position.clone().sub(myW).normalize())>0;
     if(v.z<1&&facing){myLbl.style.display='';myLbl.style.left=((v.x+1)/2*stage.clientWidth)+'px';myLbl.style.top=((1-v.y)/2*stage.clientHeight)+'px';}else myLbl.style.display='none';
     const n=Math.floor(simT/ORB)+1,hrs=(simT%86400)/3600,hh=String(Math.floor(hrs)).padStart(2,'0'),mm=String(Math.floor(hrs%1*60)).padStart(2,'0');
-    setCard(nowIn?'In contact with the ground station':'Orbit view',`Orbit ${((n-1)%15)+1} of about 15 today · elapsed ${hh}h ${mm}m. Ground-station passes today: ${passes} (about ${Math.round(contactMin)} min of contact). ${nowIn?'Heleo-1 is inside the station circle, so it can downlink straight to the ground station now.':'Outside the circle, data reaches the ground through the laser relay link or another ground station plus fibre.'} The white line is the ground track: each pass shifts about 24° west as Earth turns.`,`Speed: 1 second = ${Math.round(SPEED/60)} minutes. Heleo-1 is drawn hugely enlarged. The yellow dot marks an example polar ground station, shown to explain contact; the continents are generated, not real geography.`,false);
+    setCard(nowIn?'In contact with the ground station':'Orbit view',`Orbit ${((n-1)%15)+1} of about 15 today · elapsed ${hh}h ${mm}m. Ground-station passes today: ${passes} (about ${Math.round(contactMin)} min of contact). ${nowIn?'HELEO-1 is inside the station circle, so it can downlink straight to the ground station now.':'Outside the circle, data reaches the ground through the laser relay link or another ground station plus fibre.'} The white line is the ground track: each pass shifts about 24° west as Earth turns.`,`Speed: 1 second = ${Math.round(SPEED/60)} minutes. HELEO-1 is drawn hugely enlarged. The yellow dot marks an example polar ground station, shown to explain contact; the continents are generated, not real geography.`,false);
     oCtl.update();renderer.render(oScene,oCam);requestAnimationFrame(frame);return;}
   if(deployT!==deployTarget){deployT+=Math.sign(deployTarget-deployT)*dt*.55;if(Math.abs(deployT-deployTarget)<.01)deployT=deployTarget;}
   applyDeploy();

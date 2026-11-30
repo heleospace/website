@@ -19,7 +19,7 @@ Moving compute to orbit solves the physics. The harder problem is coordination: 
 
 **Settlement.** Machines agree a price and pay each other for compute, energy, bandwidth and data, automatically.
 
-**Heleo-1.** Our reference satellite for the Mesh in orbit. It is a concept today; the first orbital demonstration is planned for Year 3.
+**HELEO-1.** Our reference satellite for the Mesh in orbit. It is a concept today; the first orbital demonstration is planned for Year 3.
 
 ## How we will work
 

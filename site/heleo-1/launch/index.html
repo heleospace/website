@@ -9,7 +9,7 @@
 <style>
 /* VOICE: mission-control calm; every number tied to the flight profile, marked approximate
    IDEA: a launch webcast: live clock, telemetry strip, event timeline, chase camera
-   PICTURE: the rocket itself, from pad to orbit, then Heleo-1 opening its wings
+   PICTURE: the rocket itself, from pad to orbit, then HELEO-1 opening its wings
    COLOUR and TYPE: sky blue fading to space black, ink #e9ece8, one accent (path yellow #ffe600); Hanken Grotesk
    LAYOUT: canvas full-bleed, title top-left, telemetry card right, controls bottom; stacks under 760px */
 :root{color-scheme:dark;--ink:#e9ece8;--mute:#9aa0a6;--line:#262b33;--panel:rgba(12,15,20,.84);--acc:#ffe600}
@@ -74,11 +74,11 @@ button.b.ic{width:36px;padding:0;margin-left:auto;font-size:18px;line-height:1}
   <h1>HELEO-1 launch</h1>
   <p class="sub">From the pad to a 550 km dawn-dusk orbit. Drag to look around, scroll to zoom, click an event to jump.</p>
 </header>
-<div id="stage"><canvas id="c" aria-label="3D animation of the Heleo-1 launch"></canvas><div id="labels"></div></div>
+<div id="stage"><canvas id="c" aria-label="3D animation of the HELEO-1 launch"></canvas><div id="labels"></div></div>
 <aside id="hud" aria-live="polite">
   <div class="hrow"><div id="clock">T−00:10</div><button class="b ic" id="hMin" aria-label="Minimize panel" title="Minimize">–</button></div>
   <div id="phase">On the pad</div>
-  <p id="desc">Final checks. Heleo-1 is folded inside the nose fairing.</p>
+  <p id="desc">Final checks. HELEO-1 is folded inside the nose fairing.</p>
   <dl>
     <dt>Altitude</dt><dd id="alt">0 km</dd>
     <dt>Speed</dt><dd id="spd">0 km/s</dd>
@@ -151,15 +151,15 @@ const EV=[[0,'Liftoff','Four first-stage engines at full thrust. The rocket clim
 [160,'First-stage cut-off','The first stage burns out at about 72 km, moving about 2.3 km/s.'],
 [163,'Stage separation','The spent first stage separates and falls back into the ocean.'],
 [166,'Second-stage ignition','The single upper-stage engine starts and keeps pushing toward orbit.'],
-[200,'Fairing separation','Above about 110 km the air is thin enough to drop the nose fairing. Heleo-1 is now exposed to space.'],
+[200,'Fairing separation','Above about 110 km the air is thin enough to drop the nose fairing. HELEO-1 is now exposed to space.'],
 [TC0,'Second-stage cut-off','The upper stage reaches a transfer orbit, 200 km at its lowest and 550 km at its highest.'],
 [TC0+10,'Coast','Engines off for about 46 minutes while the stage coasts halfway around Earth, rising from 200 km to 550 km.'],
 [B2S,'Second burn','A short burn at the top of the transfer orbit makes the orbit circular at 550 km.'],
 [B2E,'Orbit reached','Circular dawn-dusk orbit at about 550 km, moving 7.59 km/s.'],
-[TSEP,'Heleo-1 separation','Springs push Heleo-1 gently away from the upper stage.'],
+[TSEP,'HELEO-1 separation','Springs push HELEO-1 gently away from the upper stage.'],
 [TRAD,'Radiators open','The radiators swing up from the sides into the V.'],
 [TWS,'Solar wings open','The wings swing out from the front and back faces, then unfold.'],
-[TWE+30,'Heleo-1 in orbit','Wings to the Sun, radiators edge-on. Ready for checkout and its first Mesh jobs.']];
+[TWE+30,'HELEO-1 in orbit','Wings to the Sun, radiators edge-on. Ready for checkout and its first Mesh jobs.']];
 const fmt=t=>{const neg=t<0,a=Math.abs(Math.round(t)),h=Math.floor(a/3600),m=Math.floor(a%3600/60),s=a%60;return 'T'+(neg?'−':'+')+(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0');};
 const evs=document.getElementById('evs');
 EV.forEach(([t,n],i)=>{const li=document.createElement('li');li.innerHTML=`<button data-i="${i}"><span>${fmt(t)}</span><span>${n}</span></button>`;evs.appendChild(li);});
@@ -329,7 +329,7 @@ mi.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MARK.replace(/fill
 const mMat=new THREE.MeshStandardMaterial({map:mTex,transparent:true,alphaTest:.3,metalness:.05,roughness:.45,polygonOffset:true,polygonOffsetFactor:-2,side:THREE.FrontSide});
 [[fairL,Math.PI/2],[fairR,Math.PI*1.5]].forEach(([f,a])=>{const d=new THREE.Mesh(new THREE.CylinderGeometry(FR,FR,MS+.2,24,1,true,a-ARC/2,ARC),mMat);d.position.y=1.75;f.add(d);});}
 
-/* Heleo-1 */
+/* HELEO-1 */
 const heleo=new THREE.Group();heleo.scale.setScalar(.001);scene.add(heleo);
 const gold=std(0xc9a347,.9,.3),silver=std(0xa7aaa6,.7,.38),podM=std(0x111214,.3,.55),radM=std(0xeceae4,.1,.4),pipeM=std(0xd85a30,.3,.5,{emissive:0xd85a30,emissiveIntensity:.6});
 const cellTex=ctex(256,320,(g,w,h)=>{g.fillStyle='#c9ccd0';g.fillRect(0,0,w,h);g.fillStyle='#101a2b';g.fillRect(6,6,w-12,h-12);for(let i=0;i<6;i++)for(let j=0;j<8;j++){g.fillStyle='#1d3157';g.fillRect(10+i*(w-20)/6+2,10+j*(h-20)/8+2,(w-20)/6-4,(h-20)/8-4);}});
@@ -418,12 +418,12 @@ function place(t){
   let n=0;while(n<ptT.length&&ptT[n]<=t)n++;doneGeo.setDrawRange(0,n);
   const p=prof(tt);document.getElementById('clock').textContent=fmt(t);
   let cur=-1;EV.forEach((e,i)=>{if(t>=e[0])cur=i;});
-  const ph=cur<0?['On the pad','Final checks. Heleo-1 is folded inside the nose fairing.']:[EV[cur][1],EV[cur][2]];
+  const ph=cur<0?['On the pad','Final checks. HELEO-1 is folded inside the nose fairing.']:[EV[cur][1],EV[cur][2]];
   document.getElementById('phase').textContent=ph[0];document.getElementById('desc').textContent=ph[1];
   document.getElementById('alt').textContent=(t<0?'0 m':p.h<1?Math.round(p.h*1000)+' m':p.h.toFixed(1)+' km');
   document.getElementById('spd').textContent=t<0?'0 km/s':`${p.v.toFixed(2)} km/s · ${Math.round(p.v*3600).toLocaleString()} km/h`;
   document.getElementById('dr').textContent=t<0?'0 km':Math.round(p.phi*RE).toLocaleString()+' km';
-  document.getElementById('cfg').textContent=t<163?'Full stack':t<200?'Second stage + fairing':dp<=0?'Second stage + Heleo-1':'Heleo-1, free flying';
+  document.getElementById('cfg').textContent=t<163?'Full stack':t<200?'Second stage + fairing':dp<=0?'Second stage + HELEO-1':'HELEO-1, free flying';
   evs.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('now',i===cur);b.classList.toggle('done',i<cur);});
 }
 function setT(t){T=Math.max(-10,Math.min(TEND,t));}
