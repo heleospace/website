@@ -326,8 +326,8 @@ home = head("Heleospace — Orbital data centers, run as an autonomous economy",
     <div class="roadmap reveal">
       <div class="step now"><b>Year 1</b><h3>Mesh live</h3><p>Agents, Mesh ID and AI inference routing; first certified ground data centers; lab validation.</p></div>
       <div class="step"><b>Year 2</b><h3>Certified network</h3><p>Ground network grows; machine-to-machine payments between partner nodes; in-house chip design.</p></div>
-      <div class="step"><b>Year 3</b><h3>Heleo-1</h3><p>First orbital demonstration and first payments settled in orbit.</p></div>
-      <div class="step"><b>Year 4</b><h3>Heleo-2 to Heleo-4</h3><p>Partner fleets join; inter-satellite links; national capacity; first Heleospace chip in certified nodes.</p></div>
+      <div class="step"><b>Year 3</b><h3>HELEO-1</h3><p>First orbital demonstration and first payments settled in orbit.</p></div>
+      <div class="step"><b>Year 4</b><h3>HELEO-2 to HELEO-4</h3><p>Partner fleets join; inter-satellite links; national capacity; first Heleospace chip in certified nodes.</p></div>
       <div class="step"><b>Year 5</b><h3>Open standard</h3><p>The protocol for agents and ground-to-orbit compute, with recurring settlement revenue.</p></div>
     </div>
     <div class="btns reveal"><a class="btn" href="/roadmap/"><span class="arrow">Full roadmap</span></a></div>
@@ -537,19 +537,19 @@ tech_body = f"""
 <h2 id="thermal">Heat and energy</h2>
 <p>Low-power chips cut heat at the source; Heleospace designs them from Mesh workload data, and foundries manufacture them. Heat pipes carry it to deployable radiators, and a dawn-dusk orbit keeps the load steady. The mesh throttles work and routes it to nodes with thermal headroom.</p>
 <figure><img src="{M['first_rays']}" alt="The sun's first rays above Earth's limb, seen from the International Space Station" loading="lazy"><figcaption>An orbital sunrise from the International Space Station, 2019. Photo: NASA.</figcaption></figure>
-<h2 id="heleo-1">Heleo-1, the reference satellite</h2>
-<p>Heleo-1 is the reference satellite for the Heleo Mesh in orbit. It is a concept; none has flown.</p>
+<h2 id="heleo-1">HELEO-1, the reference satellite</h2>
+<p>HELEO-1 is the reference satellite for the Heleo Mesh in orbit. It is a concept; none has flown.</p>
 <div class="table-wrap"><table>
 <tr><th>Satellite</th><th>Plan</th></tr>
-<tr><td>Heleo-1</td><td>First orbital demonstration, Year 3. About 60 kg on a commercial bus, rideshare launch, dawn-dusk orbit</td></tr>
-<tr><td>Heleo-2 to Heleo-4</td><td>Year 4. Inclined 53°, polar and near-equatorial orbits with inter-satellite links, so work can route across orbit planes</td></tr>
+<tr><td>HELEO-1</td><td>First orbital demonstration, Year 3. About 60 kg on a commercial bus, rideshare launch, dawn-dusk orbit</td></tr>
+<tr><td>HELEO-2 to HELEO-4</td><td>Year 4. Inclined 53°, polar and near-equatorial orbits with inter-satellite links, so work can route across orbit planes</td></tr>
 </table></div>
 <h2 id="launch">Launch and servicing</h2>
 <p>Designed for rideshare missions with a launch partner. Satellites are replaced, not repaired; software updates go over the air; and the mesh routes around any failed node. Our economic model states the launch price at which orbital compute matches ground data centers as an explicit assumption: today orbital compute costs more per GPU-hour, and the case depends on launch costs falling.</p>
 """
-write("/technology/", head("Technology · Heleo-1", "How Heleospace handles radiation, heat and launch, and Heleo-1, the reference satellite for the Heleo Mesh.", "/technology/")
+write("/technology/", head("Technology · HELEO-1", "How Heleospace handles radiation, heat and launch, and HELEO-1, the reference satellite for the Heleo Mesh.", "/technology/")
       + header("/technology/") + page_hero("Technology", "A data center, redesigned for orbit", "The main barrier is radiation. Our research is built to remove it in partner labs before the first flight; the flight validates what labs cannot reproduce.", M["sunrise"], "Orbital sunrise from the ISS · NASA")
-      + article(tech_body, [("physics", "The physics"), ("radiation", "Radiation"), ("thermal", "Heat and energy"), ("heleo-1", "Heleo-1"), ("launch", "Launch and servicing")],
+      + article(tech_body, [("physics", "The physics"), ("radiation", "Radiation"), ("thermal", "Heat and energy"), ("heleo-1", "HELEO-1"), ("launch", "Launch and servicing")],
                 '<a class="btn primary" href="/research/heleo/"><span class="arrow">Research program</span></a><a class="btn" href="/roadmap/">Roadmap</a>', updated="13 November 2026") + footer())
 
 # ---------------- RESEARCH: field pages ----------------
@@ -589,7 +589,7 @@ def field_page(slug, num, name, desc, h1, lede, img, credit, intro, can, questio
   <div class="col"><h3>We provide</h3><ul>{prov}</ul></div>
   <div class="col"><h3>You bring</h3><ul>{br}</ul></div>
 </div>
-<p>Your team leads the work, owns its data and keeps the credit. Results that use Heleo Mesh or Heleo-1 are shared and cited, so the whole field moves faster.</p>
+<p>Your team leads the work, owns its data and keeps the credit. Results that use Heleo Mesh or HELEO-1 are shared and cited, so the whole field moves faster.</p>
 <h2 id="apply">Apply</h2>
 <p>Tell us about your lab, your question and what you want to run, on the ground or in orbit. {more}</p>
 <p>Other fields: {" · ".join(f'<a href="/research/{s}/">{n}</a>' for s, n in FIELD_NAMES if s != slug)}.</p>
@@ -602,16 +602,16 @@ def field_page(slug, num, name, desc, h1, lede, img, credit, intro, can, questio
 FIELD_NAMES = [("ai", "AI &amp; model training"), ("earth", "Earth &amp; climate"), ("hardware", "Chips &amp; space hardware"), ("networks", "Networks &amp; autonomy"), ("engineering", "Engineering &amp; simulation")]
 
 GROUND = ("1. Ground mesh", "Available now")
-TWIN = ("2. Heleo-1 ground twin", "Planned")
-ORBIT = ("3. Heleo-1 in orbit", "Planned")
+TWIN = ("2. HELEO-1 ground twin", "Planned")
+ORBIT = ("3. HELEO-1 in orbit", "Planned")
 
 field_page("ai", "01", "AI &amp; model training",
-  "Train, fine-tune and run AI models on Heleo Mesh today, and test how models behave in orbit on Heleo-1.",
+  "Train, fine-tune and run AI models on Heleo Mesh today, and test how models behave in orbit on HELEO-1.",
   "Train on the ground. Test in orbit.",
-  "Compute for training, fine-tuning and inference on Heleo Mesh today, and a path to run your model on Heleo-1, our planned orbital data center.",
+  "Compute for training, fine-tuning and inference on Heleo Mesh today, and a path to run your model on HELEO-1, our planned orbital data center.",
   M["aisle"], "Photo: İsmail Enes Ayhan, Unsplash",
   """<p>AI research needs compute that is easy to get and fair to pay for. Heleo Mesh routes each job to the hardware that fits it and settles automatically, so a lab pays only for the work that runs, with no cluster to buy or reserve.</p>
-<p>Orbit adds a question no ground lab can answer alone: how do models behave when radiation flips bits, power is tight and heat can only leave as radiation? Heleo-1 is designed to let you measure that on real hardware, then bring the results back to the ground.</p>""",
+<p>Orbit adds a question no ground lab can answer alone: how do models behave when radiation flips bits, power is tight and heat can only leave as radiation? HELEO-1 is designed to let you measure that on real hardware, then bring the results back to the ground.</p>""",
   [("Training and fine-tuning", "Run training and fine-tuning jobs on the ground mesh, routed to the nodes that fit each job."),
    ("Inference at scale", "Serve models for experiments, evaluations and research tools, priced per job rather than per reserved machine."),
    ("AI under space conditions", "Measure how models and accelerators respond to radiation, strict power budgets and heat limits, on the ground twin first and then in orbit."),
@@ -623,19 +623,19 @@ field_page("ai", "01", "AI &amp; model training",
    "How should autonomous agents price, buy and verify the compute they use?"],
   "Research questions we want to help answer",
   [GROUND + ("Run training, fine-tuning and inference on ground nodes. Research credits are available for selected labs.",),
-   TWIN + ("Run the same workload on a testbed that mirrors the Heleo-1 compute pod, including its power and heat limits.",),
-   ORBIT + ("Run your model on Heleo-1 in a dawn-dusk orbit at about 550 km and compare the results with the ground.",)],
-  ["Compute on Heleo Mesh, with research credits for selected labs", "Access to the Heleo-1 ground twin", "Engineering help to port and package your workload", "Telemetry from orbital runs: power, temperature and error counts"],
+   TWIN + ("Run the same workload on a testbed that mirrors the HELEO-1 compute pod, including its power and heat limits.",),
+   ORBIT + ("Run your model on HELEO-1 in a dawn-dusk orbit at about 550 km and compare the results with the ground.",)],
+  ["Compute on Heleo Mesh, with research credits for selected labs", "Access to the HELEO-1 ground twin", "Engineering help to port and package your workload", "Telemetry from orbital runs: power, temperature and error counts"],
   ["A clear research question and a plan to publish", "Your models, code and data", "A named lead researcher at your institution", "Feedback on what works and what does not"],
   "Labs working on AI efficiency, robustness or autonomous agents are a good fit.")
 
 field_page("earth", "02", "Earth &amp; climate",
   "Process Earth observation data closer to where it is captured, for climate, environment and disaster response research.",
   "Send down the answer, not the whole image",
-  "Earth observation creates more data than ground stations can download. Heleo Mesh and Heleo-1 let you process it closer to the source and send down only what matters.",
+  "Earth observation creates more data than ground stations can download. Heleo Mesh and HELEO-1 let you process it closer to the source and send down only what matters.",
   MM["desert"], "Desert and snowy mountains from orbit · NASA",
   """<p>Satellites capture far more imagery than their downlinks can carry, and most of it waits hours before anyone looks at it. Processing data in orbit and sending down only the result, a flood outline, a crop map, a ship position, can cut that delay and save scarce bandwidth.</p>
-<p>Heleo-1 is a compute satellite, not an imaging satellite: it processes data that reaches it over its links. Today you can build and test the same pipelines on the ground mesh with any dataset you already use.</p>""",
+<p>HELEO-1 is a compute satellite, not an imaging satellite: it processes data that reaches it over its links. Today you can build and test the same pipelines on the ground mesh with any dataset you already use.</p>""",
   [("Processing in orbit", "Run detection, classification and compression close to the sensor and send down the answer instead of the raw image."),
    ("Climate and environment", "Process long time series of land, ocean and atmosphere data on the ground mesh, with no cluster of your own."),
    ("Disaster response studies", "Test how quickly a pipeline can turn a new image into an alert, and what it takes to make that reliable."),
@@ -647,22 +647,22 @@ field_page("earth", "02", "Earth &amp; climate",
    "Which open formats and datasets make results from orbit easy for other researchers to reuse?"],
   "Research questions we want to help answer",
   [GROUND + ("Build and run your processing pipeline on ground nodes, on archive or live data you already have.",),
-   TWIN + ("Run the pipeline under Heleo-1 power, heat and link limits to see what survives the move to orbit.",),
-   ORBIT + ("Run the pipeline on Heleo-1 on data that reaches it over its links, and compare results and timing with the ground.",)],
-  ["Compute on Heleo Mesh for processing and model training", "Access to the Heleo-1 ground twin", "Help packaging pipelines for orbital limits", "Measured timing and power for every orbital run"],
+   TWIN + ("Run the pipeline under HELEO-1 power, heat and link limits to see what survives the move to orbit.",),
+   ORBIT + ("Run the pipeline on HELEO-1 on data that reaches it over its links, and compare results and timing with the ground.",)],
+  ["Compute on Heleo Mesh for processing and model training", "Access to the HELEO-1 ground twin", "Help packaging pipelines for orbital limits", "Measured timing and power for every orbital run"],
   ["A research question and the datasets behind it", "Your processing code and models", "Ground-truth data to check results against", "A plan to publish methods and results"],
   "Climate, environment, agriculture, ocean and disaster research groups are a good fit.")
 
 field_page("hardware", "03", "Chips &amp; space hardware",
-  "Find out how processors, memory and space hardware behave in real orbit: radiation, heat and power, measured on Heleo-1.",
+  "Find out how processors, memory and space hardware behave in real orbit: radiation, heat and power, measured on HELEO-1.",
   "Space is the hardest test lab there is",
-  "Beam tests and vacuum chambers predict how hardware behaves in space. Heleo-1 is designed to show how it actually does, over years, in a real orbit.",
+  "Beam tests and vacuum chambers predict how hardware behaves in space. HELEO-1 is designed to show how it actually does, over years, in a real orbit.",
   M["arrays"], "Station solar arrays across Earth's horizon · NASA",
-  """<p>Commercial chips are fast and cheap, but nobody knows exactly how long they last in orbit until they fly. Ground tests narrow the question; flight data answers it. Heleo-1 is planned to carry commercial compute modules in a dawn-dusk orbit at about 550 km and to record how they behave, every day of the mission.</p>
-<p>This is also the core of our own research. Our Year 1 workstreams on radiation, shielding and thermal-vacuum testing build the ground results that Heleo-1 will check in flight. <a class="link" href="/research/heleo/">See our research</a>.</p>""",
+  """<p>Commercial chips are fast and cheap, but nobody knows exactly how long they last in orbit until they fly. Ground tests narrow the question; flight data answers it. HELEO-1 is planned to carry commercial compute modules in a dawn-dusk orbit at about 550 km and to record how they behave, every day of the mission.</p>
+<p>This is also the core of our own research. Our Year 1 workstreams on radiation, shielding and thermal-vacuum testing build the ground results that HELEO-1 will check in flight. <a class="link" href="/research/heleo/">See our research</a>.</p>""",
   [("Radiation and fault behaviour", "Measure error rates, latch-ups and recovery for processors and memory, and compare flight data with beam-test predictions."),
    ("Thermal and power studies", "Study efficiency and heat limits in vacuum, where heat can only leave as radiation."),
-   ("Open orbital telemetry", "Datasets of temperatures, power and error counts from Heleo-1, to be published for research."),
+   ("Open orbital telemetry", "Datasets of temperatures, power and error counts from HELEO-1, to be published for research."),
    ("Hosted experiment slots", "Fly a small experiment on a Heleospace mission. By invitation, for partner labs.")],
   ["How well do beam-test results predict the error rates commercial chips actually see in orbit?",
    "How does memory degrade over a multi-year mission, and how early can software detect it?",
@@ -671,16 +671,16 @@ field_page("hardware", "03", "Chips &amp; space hardware",
    "Which shielding gives the best protection per kilogram for a given chip?"],
   "Research questions we want to help answer",
   [GROUND + ("Analyse published results from our lab workstreams and run fault-injection studies on ground nodes.",),
-   TWIN + ("Test your software or fault mitigations on a testbed that mirrors the Heleo-1 compute pod.",),
-   ORBIT + ("Run your code on Heleo-1, use its telemetry, or fly a hosted experiment by invitation.",)],
-  ["Ground testbeds and fault-injection tools", "Access to the Heleo-1 ground twin", "Orbital telemetry datasets from Heleo-1", "Engineering support for hosted experiments"],
+   TWIN + ("Test your software or fault mitigations on a testbed that mirrors the HELEO-1 compute pod.",),
+   ORBIT + ("Run your code on HELEO-1, use its telemetry, or fly a hosted experiment by invitation.",)],
+  ["Ground testbeds and fault-injection tools", "Access to the HELEO-1 ground twin", "Orbital telemetry datasets from HELEO-1", "Engineering support for hosted experiments"],
   ["Hardware or software you want to test", "A test plan with clear measurements", "Beam-test or thermal-vacuum capability, if you have it", "A plan to publish the results"],
   "Labs with beam-test, thermal-vacuum or chip-design capability are especially welcome.")
 
 field_page("networks", "04", "Networks &amp; autonomy",
   "A live network from Earth to orbit for research on communications, delay-tolerant networking and autonomous machines that trade with each other.",
   "A live network from the ground to orbit",
-  "Heleo Mesh links ground nodes today and Heleo-1 next. Use it to study how networks and autonomous machines work when links come and go.",
+  "Heleo Mesh links ground nodes today and HELEO-1 next. Use it to study how networks and autonomous machines work when links come and go.",
   M["cities"], "City lights from the ISS · NASA",
   """<p>Networks that reach orbit are never fully connected: satellites pass in and out of view, links fade and nodes fail. Heleo Mesh is built for those conditions. It routes work around gaps, keeps state across outages and lets machines settle payments between themselves.</p>
 <p>That makes it a working research platform for communications, distributed systems and autonomy, not a simulation. You study the same software that runs the live ground network. <a class="link" href="/mesh/">About the Autonomous Mesh</a>.</p>""",
@@ -695,8 +695,8 @@ field_page("networks", "04", "Networks &amp; autonomy",
    "What do agents need to price compute fairly in a live market?"],
   "Research questions we want to help answer",
   [GROUND + ("Run experiments on the live ground mesh, including injected link and node faults.",),
-   TWIN + ("Add Heleo-1 link schedules and limits to your experiments on the ground twin.",),
-   ORBIT + ("Run your protocol or agent across ground nodes and Heleo-1 together.",)],
+   TWIN + ("Add HELEO-1 link schedules and limits to your experiments on the ground twin.",),
+   ORBIT + ("Run your protocol or agent across ground nodes and HELEO-1 together.",)],
   ["Access to the live ground mesh and its test tools", "Mesh IDs for your agents and machines", "Link and settlement logs for your experiments", "Engineering help with the Mesh software, which is open"],
   ["A protocol, algorithm or agent to test", "A measurement plan", "Your own nodes or robots, if you want to connect them", "A plan to publish the results"],
   "Networking, distributed systems, robotics and multi-agent research groups are a good fit.")
@@ -707,7 +707,7 @@ field_page("engineering", "05", "Engineering &amp; simulation",
   "Run simulation, digital twins and design verification on Heleo Mesh when you need them, and pay only for the work that runs.",
   M["first_rays"], "The sun's first rays above Earth's limb · NASA",
   """<p>Engineering research comes in bursts: a design review, a grant deadline, a parameter sweep that needs a thousand runs by Friday. Buying a cluster for the peak leaves it idle the rest of the year. Heleo Mesh lets you burst onto the compute you need and stop when you are done.</p>
-<p>If your work involves space systems, the Heleo-1 ground twin gives you a real testbed to check your models against.</p>""",
+<p>If your work involves space systems, the HELEO-1 ground twin gives you a real testbed to check your models against.</p>""",
   [("Simulation and digital twins", "Fluid dynamics, structures, thermal models and digital twins of systems you are building."),
    ("Design and verification", "Regression runs, hardware verification and large test suites, split across many nodes."),
    ("Burst compute for deadlines", "Scale up for a grant cycle or a design review, then scale back to zero."),
@@ -719,9 +719,9 @@ field_page("engineering", "05", "Engineering &amp; simulation",
    "Chip and system verification suites"],
   "Typical workloads",
   [GROUND + ("Run your simulations on ground nodes, with research credits for selected labs.",),
-   TWIN + ("Use the Heleo-1 ground twin to check models of space systems against a real testbed.",),
-   ORBIT + ("Compare your models with telemetry from Heleo-1 in orbit.",)],
-  ["Compute on Heleo Mesh, with research credits for selected labs", "Help porting and packaging your solver", "Access to the Heleo-1 ground twin", "Telemetry for checking space-system models"],
+   TWIN + ("Use the HELEO-1 ground twin to check models of space systems against a real testbed.",),
+   ORBIT + ("Compare your models with telemetry from HELEO-1 in orbit.",)],
+  ["Compute on Heleo Mesh, with research credits for selected labs", "Help porting and packaging your solver", "Access to the HELEO-1 ground twin", "Telemetry for checking space-system models"],
   ["Your models, solvers and input data", "An estimate of the compute you need", "A named lead researcher", "A plan to publish or share results"],
   "Engineering, aerospace and simulation research groups are a good fit.")
 
@@ -736,7 +736,7 @@ res_body = f"""
 <tr><td>Years 1–2</td><td><strong>Measured results.</strong> Findings from the five lab workstreams, published with partner labs where they contribute.</td></tr>
 </table></div>
 <h2 id="paper">Technical paper</h2>
-<p><strong>The Autonomous Mesh: a technical paper</strong> (Version 0.1, November 2026). Eric Chan, Heleospace. How compute nodes on Earth and in orbit can find work, agree a price and settle automatically, with the settlement design, radiation- and heat-aware routing, the Heleo-1 reference satellite, our research program and the risks behind every figure.</p>
+<p><strong>The Autonomous Mesh: a technical paper</strong> (Version 0.1, November 2026). Eric Chan, Heleospace. How compute nodes on Earth and in orbit can find work, agree a price and settle automatically, with the settlement design, radiation- and heat-aware routing, the HELEO-1 reference satellite, our research program and the risks behind every figure.</p>
 {('<p><a href="' + PAPER_PDF + '">Read the paper (PDF)</a></p>') if PAPER_PDF else ('<p><em>Publication coming soon.</em> To request an early copy for research or partnership, write to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>.</p>')}
 <h2 id="approach">How we work</h2>
 <p>Years 1 and 2 are research-led. We work with university and government research labs on joint testing, shared testbeds and co-authored papers. Every workstream produces a measured result rather than a claim, and every collaboration is also a route to the first users of Heleo Mesh.</p>
@@ -754,9 +754,9 @@ res_body = f"""
 <h2 id="questions">Open questions</h2>
 <ol><li>Which shielding mass gives the best cost per unit of radiation reduction for the chosen compute module?</li><li>How much work can the mesh recover after a radiation event without losing settlement correctness?</li><li>At what launch price per kilogram does an orbital node match a ground node on cost per unit of compute?</li></ol>
 <h2 id="fields">Research with us</h2>
-<p>Running research of your own? We support labs in five fields with compute on Heleo Mesh today and a path to orbit on Heleo-1.</p>
+<p>Running research of your own? We support labs in five fields with compute on Heleo Mesh today and a path to orbit on HELEO-1.</p>
 {field("ai", "01", "AI &amp; model training", "Train, fine-tune and run models on Heleo Mesh. Work is routed to the compute that fits it, and it settles automatically.",
-       ["Compute for model training and inference", "Run your model in orbit on Heleo-1", "Study how AI behaves under radiation and power limits", "Open-source tooling and research credits"])}
+       ["Compute for model training and inference", "Run your model in orbit on HELEO-1", "Study how AI behaves under radiation and power limits", "Open-source tooling and research credits"])}
 {field("earth", "02", "Earth &amp; climate", "Process Earth observation data where it is captured. Send down the answer instead of the whole image.",
        ["In-orbit processing for climate and environmental research", "Faster insight for disaster response studies", "Agriculture, oceans and maritime research", "Ground and orbit workflows on one network"])}
 {field("hardware", "03", "Chips &amp; space hardware", "Space is the hardest test environment there is. Find out how your hardware and software perform in real orbit.",
@@ -779,18 +779,18 @@ road_body = """
 <p>The Heleo Mesh and its agents, compute supply, settlement and our chip work advance together. Each year adds to what makes the network hard to replace. Years are targets from the start of the program, not promises.</p>
 <div class="table-wrap"><table>
 <tr><th>Year</th><th>Heleo Mesh and agents</th><th>Compute supply</th><th>Settlement</th><th>Chips</th></tr>
-<tr><td>1</td><td>Mesh live: Build a Team, Remix a Team, Deploy a Team, Mesh ID; AI inference routing</td><td>First certified ground data centers; ground testbed and lab validation</td><td>Testnet, then live</td><td>Commercial low-power module qualified for Heleo-1</td></tr>
+<tr><td>1</td><td>Mesh live: Build a Team, Remix a Team, Deploy a Team, Mesh ID; AI inference routing</td><td>First certified ground data centers; ground testbed and lab validation</td><td>Testnet, then live</td><td>Commercial low-power module qualified for HELEO-1</td></tr>
 <tr><td>2</td><td>Hosted agents for organisations</td><td>Certified ground network grows; flight-ready engineering</td><td>Machine payments between partner nodes</td><td>In-house chip design team</td></tr>
-<tr><td>3</td><td>Agents across ground and orbit</td><td>Heleo-1 in orbit; first orbital compute</td><td>First machine-to-machine payments in orbit</td><td>First Heleospace chip design</td></tr>
-<tr><td>4</td><td>Logistics and robot agents at scale</td><td>Partner fleets join; Heleo-2 to Heleo-4; national (sovereign) capacity</td><td>Treasury services for machines</td><td>First Heleospace chip in certified nodes</td></tr>
+<tr><td>3</td><td>Agents across ground and orbit</td><td>HELEO-1 in orbit; first orbital compute</td><td>First machine-to-machine payments in orbit</td><td>First Heleospace chip design</td></tr>
+<tr><td>4</td><td>Logistics and robot agents at scale</td><td>Partner fleets join; HELEO-2 to HELEO-4; national (sovereign) capacity</td><td>Treasury services for machines</td><td>First Heleospace chip in certified nodes</td></tr>
 <tr><td>5</td><td>Open standard for agents and ground-to-orbit compute</td><td>Orbital and ground capacity at scale</td><td>Recurring settlement revenue</td><td>Chip designs licensed to partner fleets</td></tr>
 </table></div>
 <h2 id="gates">Gates between phases</h2>
-<p><strong>Before flight:</strong> measured radiation and thermal limits for the compute module, and settlement that stays correct under injected faults on the ground testbed. <strong>Before scale:</strong> Heleo-1 telemetry that confirms the lab results over a full year in orbit. <strong>Before the standard:</strong> independent groups running Heleo Mesh nodes in production.</p>
+<p><strong>Before flight:</strong> measured radiation and thermal limits for the compute module, and settlement that stays correct under injected faults on the ground testbed. <strong>Before scale:</strong> HELEO-1 telemetry that confirms the lab results over a full year in orbit. <strong>Before the standard:</strong> independent groups running Heleo Mesh nodes in production.</p>
 <h2 id="customers">Who it serves</h2>
 <p><strong>Universities:</strong> open-source Heleo Mesh, testbed access and joint research. <strong>Government:</strong> resilient compute across ground and orbit, and sovereign deployments. <strong>Business:</strong> satellite operators, AI and cloud companies, telecoms and energy, with agents, AI inference routing and certified ground capacity from Year 1, and orbital capacity from Year 3.</p>
 """
-write("/roadmap/", head("Roadmap", "The Heleospace roadmap: Heleo Mesh live on the ground in Year 1, Heleo-1 in Year 3, an open standard for agents and ground-to-orbit compute by Year 5.", "/roadmap/")
+write("/roadmap/", head("Roadmap", "The Heleospace roadmap: Heleo Mesh live on the ground in Year 1, HELEO-1 in Year 3, an open standard for agents and ground-to-orbit compute by Year 5.", "/roadmap/")
       + header("/roadmap/") + page_hero("Roadmap", "Live on the ground. Then fly.", "Live on the ground from Year 1. First orbital demonstration in Year 3. An open standard for agents and ground-to-orbit compute by Year 5.", M["startrails"], "Star trails from the ISS · NASA")
       + article(road_body, [("plan", "Five years"), ("gates", "Gates"), ("customers", "Who it serves")],
                 '<a class="btn primary" href="/contact/?topic=partner"><span class="arrow">Partner with us</span></a><a class="btn" href="/updates/">Progress updates</a>', updated="13 November 2026") + footer())
@@ -805,7 +805,7 @@ about_body = f"""
 <h2 id="company">The company</h2>
 <p>Heleospace LLC, a Delaware company, is where the work happens today. Heleospace Inc. is planned as the operating company that will own Heleo Mesh. Partners supply launch, satellite buses and most data centers. Heleospace builds the network, the settlement and the chip designs, which foundries manufacture.</p>
 <h2 id="principles">How we work</h2>
-<ul><li><strong>Open by default.</strong> Heleo Mesh is open source; we publish what we learn.</li><li><strong>Numbers over adjectives.</strong> Every claim comes with units, a source or a stated assumption.</li><li><strong>Present tense only for what exists.</strong> Heleo-1 is a concept until it flies.</li><li><strong>Hard problems named openly.</strong> Radiation, heat, launch mass, servicing and debris.</li></ul>
+<ul><li><strong>Open by default.</strong> Heleo Mesh is open source; we publish what we learn.</li><li><strong>Numbers over adjectives.</strong> Every claim comes with units, a source or a stated assumption.</li><li><strong>Present tense only for what exists.</strong> HELEO-1 is a concept until it flies.</li><li><strong>Hard problems named openly.</strong> Radiation, heat, launch mass, servicing and debris.</li></ul>
 <h2 id="lineage">Lineage</h2>
 <p>Heleo Mesh extends the open-source Morpheus codebase. Some initiators contribute to Morpheus in their personal capacity; Heleospace is an independent company.</p>
 """
@@ -897,8 +897,8 @@ CREDITS = [
   ("Desert and snowy mountains from orbit, HD Earth Views", "NASA Scientific Visualization Studio", "Public domain (NASA)", "https://svs.gsfc.nasa.gov/10766"),
   ("Cable network", "Taylor Vick, Unsplash", "Unsplash License", "https://unsplash.com/photos/cable-network-M5tzZtFCOfs"),
   ("Server room aisle", "İsmail Enes Ayhan, Unsplash", "Unsplash License", "https://unsplash.com/photos/server-room-aisle-with-metal-equipment-racks-lVZjvw-u9V8"),
-  ("Earth day, cloud, relief and water maps (Heleo-1 launch)", "NASA Visible Earth, Blue Marble", "Public domain (NASA)", "https://visibleearth.nasa.gov/collection/1484/blue-marble"),
-  ("Earth at night map (Heleo-1 launch)", "NASA Earth Observatory, Black Marble", "Public domain (NASA)", "https://earthobservatory.nasa.gov/features/NightLights"),
+  ("Earth day, cloud, relief and water maps (HELEO-1 launch)", "NASA Visible Earth, Blue Marble", "Public domain (NASA)", "https://visibleearth.nasa.gov/collection/1484/blue-marble"),
+  ("Earth at night map (HELEO-1 launch)", "NASA Earth Observatory, Black Marble", "Public domain (NASA)", "https://earthobservatory.nasa.gov/features/NightLights"),
 ]
 rows = "".join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td><a href="{d}" rel="noopener">Source</a></td></tr>' for a, b, c, d in CREDITS)
 write("/credits/", head("Image credits", "Credits for photos and video on heleo.space.", "/credits/") + header("/credits/")
@@ -1014,7 +1014,7 @@ bk_body = f"""<main id="main" class="bk">
     <tr><td>Heleospace LLC</td><td>The legal name, for contracts and formal notices</td></tr>
     <tr><td>Heleo Mesh</td><td>The product: our open software and network. Always two words, never Heleo alone.</td></tr>
     <tr><td>The Autonomous Mesh</td><td>The idea behind Heleo Mesh, from our technical paper</td></tr>
-    <tr><td>Heleo-1 to Heleo-4</td><td>The reference satellites</td></tr>
+    <tr><td>HELEO-1 to HELEO-4</td><td>The reference satellites</td></tr>
   </table></div>
   <h3 class="bk-sub">Short description</h3>
   <blockquote class="bk-quote">Heleospace builds orbital data centers that run as an autonomous economy: compute in orbit and on the ground that finds work, agrees a price and settles on its own.</blockquote>
